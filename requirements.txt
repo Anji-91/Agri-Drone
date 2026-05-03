@@ -1,0 +1,35 @@
+# requirements.txt — Agri-Drone: Satellite-to-Drone Crop Health Pipeline
+
+# ── Core ML ────────────────────────────────────────────────────────────────────
+tensorflow>=2.13.0,<2.17.0       # U-Net training + TFLite export
+numpy>=1.24.0
+scikit-learn>=1.3.0              # Train/val split helpers, metrics
+
+# ── Geospatial ─────────────────────────────────────────────────────────────────
+rasterio>=1.3.0                  # Read Sentinel-2 GeoTIFF bands
+Pillow>=10.0.0                   # Image loading / saving
+opencv-python-headless>=4.8.0   # Visualisation, resizing, path drawing
+
+# ── Data science ──────────────────────────────────────────────────────────────
+scipy>=1.11.0                    # Connected-component labelling (BFS fallback)
+matplotlib>=3.7.0                # Dashboard plots
+
+# ── API / Backend ──────────────────────────────────────────────────────────────
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.0.0                 # Production WSGI server
+
+# ── ONNX export (optional) ────────────────────────────────────────────────────
+# tf2onnx>=1.16.0
+# onnx>=1.14.0
+# onnxruntime>=1.16.0
+
+# ── Notebook / visualisation (optional) ──────────────────────────────────────
+# jupyterlab>=4.0.0
+# ipywidgets>=8.0.0
+
+# ── Install ────────────────────────────────────────────────────────────────────
+# pip install -r requirements.txt
+#
+# GPU users (CUDA 12.x):
+# pip install tensorflow[and-cuda]>=2.13.0
